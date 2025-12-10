@@ -1,0 +1,20 @@
+# Experiment #21: T5-Base (Full Fine-Tune) + ResNet-50 (Full Fine-Tune) - Ceiling
+# Goal: Establish maximum performance regardless of compute cost.
+model:
+  encoder: "ResnetCNNEncoder"
+  encoder_params:
+    model_name: "resnet50"
+    fine_tune_all_encoder_layers: true
+  t5_name: "t5-base" 
+  image_size: 224
+  decoder_params:
+    freeze_decoder: false # Fully fine-tune the T5 decoder
+    use_lora: false
+training:
+  epochs: 20
+  batch_size: 32          # Reduced batch size due to memory consumption from full fine-tuning both backbones
+  lr: 0.00005             # LR for full fine-tune
+  preview_val: true
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_21_full_vlm_ceiling"
+  data_dir: "data/processed"

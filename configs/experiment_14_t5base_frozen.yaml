@@ -1,0 +1,22 @@
+# configs/resnet50_t5_base.yaml
+# Encoder: Fixed ResNet-50, Decoder: T5-Base
+
+model:
+  encoder: "ResnetCNNEncoder" 
+  encoder_params: 
+    model_name: "resnet50" # default is freeze 3 train layer 4
+    
+  t5_name: "t5-base" 
+  image_size: 224
+  decoder_params:
+    freeze_decoder: true  
+
+training:
+  epochs: 20
+  batch_size: 32 # T5-Base has 770M params (vs 60M for T5-small), so reduce batch size
+  lr: 0.0001
+  preview_val: true
+
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_14_t5base_frozen.yaml"
+  data_dir: "data/processed"

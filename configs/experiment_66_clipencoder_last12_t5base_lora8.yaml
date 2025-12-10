@@ -1,0 +1,20 @@
+model:
+  decoder_params:
+    lora_alpha: 16
+    lora_dropout: 0.1
+    lora_rank: 8
+    use_lora: true
+  encoder: CLIPEncoder
+  encoder_params:
+    model_name: openai/clip-vit-base-patch16
+    train_last_n_layers: 12
+  image_size: 224
+  t5_name: t5-base
+paths:
+  data_dir: data/processed
+  output_dir: /content/drive/MyDrive/Colab_Checkpoints/experiment_66_clipencoder_last12_t5base_lora8
+training:
+  batch_size: 64
+  epochs: 20
+  lr: 5.0e-05
+  preview_val: true

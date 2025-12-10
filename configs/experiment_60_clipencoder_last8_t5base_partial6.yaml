@@ -1,0 +1,17 @@
+model:
+  decoder_params:
+    trainable_decoder_layers: 6
+  encoder: CLIPEncoder
+  encoder_params:
+    model_name: openai/clip-vit-base-patch16
+    train_last_n_layers: 8
+  image_size: 224
+  t5_name: t5-base
+paths:
+  data_dir: data/processed
+  output_dir: /content/drive/MyDrive/Colab_Checkpoints/experiment_60_clipencoder_last8_t5base_partial6
+training:
+  batch_size: 64
+  epochs: 20
+  lr: 5.0e-05
+  preview_val: true

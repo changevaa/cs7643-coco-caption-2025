@@ -1,0 +1,21 @@
+# configs/experiment3.yaml
+model:
+  encoder: "ResnetCNNEncoder"
+  encoder_params: 
+    model_name: "resnet101"
+    freeze_until: 3
+    
+  t5_name: "t5-small"
+  image_size: 224
+  decoder_params:
+    freeze_decoder: true
+
+training:
+  epochs: 20
+  batch_size: 64
+  lr: 0.0001
+  preview_val: true
+
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_02_resnet101"
+  data_dir: "data/processed"

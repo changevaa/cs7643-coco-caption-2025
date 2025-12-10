@@ -1,0 +1,21 @@
+# Encoder: ResNet-50 (Fine-tuned Layer 4)
+# Decoder: T5-small (FULLY Fine-tuned)
+model:
+  encoder: "ResnetCNNEncoder"
+  encoder_params:
+    model_name: "resnet50"
+
+  t5_name: "t5-base"
+  image_size: 224
+  decoder_params:
+    freeze_decoder: false      # Unfreeze all T5 decoder parameters
+
+training:
+  epochs: 20
+  batch_size: 64
+  lr: 0.00005 # Lower LR for full fine-tune
+  preview_val: true
+
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_16_t5base_full_funetune"
+  data_dir: "data/processed"

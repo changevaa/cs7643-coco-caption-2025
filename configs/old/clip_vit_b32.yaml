@@ -1,0 +1,23 @@
+# configs/clip_vit_base.yaml
+# Using CLIP's ViT-Base with 32x32 patch size
+
+model:
+  encoder: "CLIPEncoder"
+  encoder_params:
+    model_name: "openai/clip-vit-base-patch32"
+    train_last_n_layers: 4
+    
+  t5_name: "t5-small"
+  image_size: 224
+  decoder_params:
+    freeze_decoder: true
+
+training:
+  epochs: 20
+  batch_size: 64
+  lr: 0.0001
+  preview_val: true
+
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/vision_t5_clip_b32"
+  data_dir: "data/processed"

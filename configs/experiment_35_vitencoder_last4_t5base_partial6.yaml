@@ -1,0 +1,17 @@
+model:
+  decoder_params:
+    trainable_decoder_layers: 6
+  encoder: ViTEncoder
+  encoder_params:
+    model_name: google/vit-base-patch16-224
+    train_last_n_layers: 4
+  image_size: 224
+  t5_name: t5-base
+paths:
+  data_dir: data/processed
+  output_dir: /content/drive/MyDrive/Colab_Checkpoints/experiment_35_vitencoder_last4_t5base_partial6
+training:
+  batch_size: 64
+  epochs: 20
+  lr: 5.0e-05
+  preview_val: true

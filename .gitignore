@@ -1,0 +1,11 @@
+.devcontainer/
+annotations/
+checkpoints/
+__pycache__
+data/processed/
+context.md
+**/*.tar.gz
+flagged/
+**/*.png
+**/*.jpg
+notebooks/

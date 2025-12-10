@@ -1,0 +1,21 @@
+# Experiment #18: ResNet-50 + T5-Large (LoRA Rank 16) - Large PEFT Capacity
+model:
+  encoder: "ResnetCNNEncoder"
+  encoder_params:
+    model_name: "resnet50"
+  t5_name: "t5-large" # T5-Large (770M params)
+  image_size: 224
+  decoder_params:
+    freeze_decoder: false # LoRA will override this and only train adapter weights
+    use_lora: true       
+    lora_rank: 32        
+    lora_alpha: 32      
+    lora_dropout: 0.1
+training:
+  epochs: 20 
+  batch_size: 64
+  lr: 0.0001  
+  preview_val: true
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_26_decoder_resnet50_t5_large_lora_r32"
+  data_dir: "data/processed"

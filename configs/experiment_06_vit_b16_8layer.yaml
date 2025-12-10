@@ -1,0 +1,23 @@
+# configs/vit_b16.yaml
+# ViT-Base with 16x16 patch size
+
+model:
+  encoder: "ViTEncoder"            
+  encoder_params:
+    model_name: "google/vit-base-patch16-224" # ViT-B/16
+    train_last_n_layers: 8
+  
+  t5_name: "t5-small"
+  image_size: 224
+  decoder_params:
+    freeze_decoder: true
+
+training:
+  epochs: 20
+  batch_size: 64
+  lr: 0.0001
+  preview_val: true
+
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_06_vit_8layer"
+  data_dir: "data/processed"

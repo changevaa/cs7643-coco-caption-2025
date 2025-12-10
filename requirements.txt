@@ -1,0 +1,16 @@
+transformers==4.36.2
+tokenizers==0.15.0
+huggingface_hub==0.24.0
+accelerate==0.25.0
+Pillow>=9.5.0
+datasets>=2.15.0
+pycocotools
+pycocoevalcap
+tqdm
+requests
+pyyaml
+nltk
+wandb
+peft>=0.6.0
+gradio<4.20
+opencv-python-headless==4.8.1.78

@@ -1,0 +1,20 @@
+model:
+  decoder_params:
+    lora_alpha: 16
+    lora_dropout: 0.1
+    lora_rank: 8
+    use_lora: true
+  encoder: ViTEncoder
+  encoder_params:
+    model_name: google/vit-base-patch16-224
+    train_last_n_layers: 2
+  image_size: 224
+  t5_name: t5-base
+paths:
+  data_dir: data/processed
+  output_dir: /content/drive/MyDrive/Colab_Checkpoints/experiment_31_vitencoder_last2_t5base_lora8
+training:
+  batch_size: 64
+  epochs: 20
+  lr: 0.0001
+  preview_val: true

@@ -1,0 +1,20 @@
+# Experiment #22: T5-Small (Full Fine-Tune) + ResNet-50 (Full Fine-Tune) - Small Ceiling
+# Goal: Establish the maximum performance ceiling for the T5-Small model (Baseline Model).
+model:
+  encoder: "ResnetCNNEncoder"
+  encoder_params:
+    model_name: "resnet50"
+    fine_tune_all_encoder_layers: true
+  t5_name: "t5-small"
+  image_size: 224
+  decoder_params:
+    freeze_decoder: false # Fully fine-tune the T5 decoder
+    use_lora: false
+training:
+  epochs: 20
+  batch_size: 64   
+  lr: 0.00005   # Lower full fine-tune LR
+  preview_val: true
+paths:
+  output_dir: "/content/drive/MyDrive/Colab_Checkpoints/experiment_22_t5small_full_vlm_ceiling"
+  data_dir: "data/processed"

@@ -1,0 +1,20 @@
+model:
+  decoder_params:
+    lora_alpha: 32
+    lora_dropout: 0.05
+    lora_rank: 16
+    use_lora: true
+  encoder: CLIPEncoder
+  encoder_params:
+    model_name: openai/clip-vit-large-patch14-336
+    train_last_n_layers: 6
+  image_size: 336
+  t5_name: t5-large
+paths:
+  data_dir: data/processed/coco_full
+  output_dir: /content/drive/MyDrive/Colab_Checkpoints/hero_run
+training:
+  batch_size: 150
+  epochs: 25
+  lr: 5.0e-05
+  preview_val: true
